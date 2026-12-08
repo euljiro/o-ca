@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 기운 · 오행 팔찌</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2ef;color:#242026;font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+main{max-width:1100px;margin:auto;padding:48px 28px 80px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:#797078}
+h1{font-size:42px;letter-spacing:-2px;line-height:1.2;margin:12px 0}
+header p{color:#756a75;max-width:600px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:28px 0 24px}
+.lab{font-size:12px;color:#756a75;width:64px}
+button{border:1px solid #d9cfd7;border-radius:30px;padding:9px 15px;background:#fff;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+button[aria-pressed=true]{background:#2d2333;color:#fff;border-color:#2d2333}
+.stage{border:1px solid #e4dce1;border-radius:14px;background:linear-gradient(150deg,#f3ecf7,#eef3f6 55%,#f8efe6);padding:16px;display:flex;justify-content:center}
+.stage img{display:block;width:100%;max-width:760px;height:auto;filter:drop-shadow(0 12px 16px #29143618)}
+body[data-bg=paper] .stage{background:#fff}
+body[data-bg=dark] .stage{background:#17101e}
+body[data-bg=alpha] .stage{background:repeating-conic-gradient(#e1dbe2 0 25%,#fff 0 50%) 0/20px 20px}
+h2{font-size:18px;letter-spacing:-.5px;margin:40px 0 12px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.parts figure{margin:0;background:#fff;border:1px solid #e4dce1;border-radius:10px;padding:10px;text-align:center}
+.parts img{width:100%;height:84px;object-fit:contain}
+.parts figcaption{font:10px ui-monospace,monospace;color:#756878;margin-top:6px}
+footer{font-size:12px;color:#7f737d;margin-top:30px}
+@media(max-width:700px){main{padding:30px 16px 60px}h1{font-size:34px}}
+</style>
+</head>
+<body data-bg="color">
+<main>
+<header>
+<div class="eyebrow">TODAY'S ENERGY / FIVE ELEMENTS / CHARM BRACELET</div>
+<h1>다섯 기운을 한 줄에.</h1>
+<p>오행 POP 키링을 참과 비즈로 잘라 한 줄에 엮은 팔찌 탐색안. 주 오행과 보조 오행을 고르면 그 둘만으로 엮은 팔찌를 보여줘요. 주 오행이 줄의 65%, 보조 오행이 35%를 차지해요.</p>
+</header>
+<div class="controls" role="group" aria-label="주 오행"><span class="lab">주 오행</span><button data-main="wood">목 木</button><button data-main="fire">화 火</button><button data-main="earth">토 土</button><button data-main="metal">금 金</button><button data-main="water">수 水</button><button data-all aria-pressed="false">오행 전체</button></div>
+<div class="controls" role="group" aria-label="보조 오행" style="margin-top:-12px"><span class="lab">보조 오행</span><button data-sub="wood">목 木</button><button data-sub="fire">화 火</button><button data-sub="earth">토 土</button><button data-sub="metal">금 金</button><button data-sub="water">수 水</button></div>
+<div class="controls" role="group" aria-label="배경" style="margin-top:-12px">
+<button data-bg="color" aria-pressed="true">컬러</button>
+<button data-bg="paper" aria-pressed="false">화이트</button>
+<button data-bg="dark" aria-pressed="false">다크</button>
+<button data-bg="alpha" aria-pressed="false">투명도 확인</button>
+</div>
+<div class="stage"><img id="bracelet" src="pairs/wood-fire.png" width="1200" height="1200" alt=""></div>
+<h2>잘라낸 파츠</h2>
+<section class="parts" id="parts"></section>
+<footer>원본: <a href="../fortune-pop-v1/">fortune-pop-v1</a> · 두 오행 조합 20종(주-보조) 1200 × 1200, 오행 전체 1800 × 1800 RGBA · 어떤 두 오행을 보여줄지는 운세 규칙에서 정함(미정) · 파츠 분리와 배치는 <code>build/</code> 스크립트로 재생성</footer>
+</main>
+<script>
+const els=['wood','fire','earth','metal','water'];
+const subs={wood:['leaf','sprout','crystal'],fire:['flame','dice','sun'],earth:['cube','bean','coin'],metal:['star','diamond','heart'],water:['drop','gem','cloud']};
+const names=els.flatMap(e=>[...subs[e],'bead1','bead2'].map(p=>`${e}-${p}`)).concat('clasp');
+document.getElementById('parts').innerHTML=names.map(n=>`<figure><img src="parts/${n}.png" alt="${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+const ko={wood:'목',fire:'화',earth:'토',metal:'금',water:'수'};
+let main='wood',sub='fire';
+const img=document.getElementById('bracelet'),allBtn=document.querySelector('[data-all]');
+function show(all){
+  img.src=all?'bracelet.png':`pairs/${main}-${sub}.png`;
+  img.alt=all?'목·화·토·금·수 참과 비즈를 엮은 오행 팔찌':`주 ${ko[main]}, 보조 ${ko[sub]} 참과 비즈를 엮은 팔찌`;
+  allBtn.setAttribute('aria-pressed',String(all));
+  document.querySelectorAll('[data-main]').forEach(b=>b.setAttribute('aria-pressed',String(!all&&b.dataset.main===main)));
+  document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',String(!all&&b.dataset.sub===sub)));
+}
+// 같은 오행을 주·보조 양쪽에 고르면 둘을 맞바꾼다
+document.querySelectorAll('[data-main]').forEach(b=>b.addEventListener('click',()=>{const e=b.dataset.main;if(e===sub)sub=main;main=e;show(false)}));
+document.querySelectorAll('[data-sub]').forEach(b=>b.addEventListener('click',()=>{const e=b.dataset.sub;if(e===main)main=sub;sub=e;show(false)}));
+allBtn.addEventListener('click',()=>show(true));
+show(false);
+document.querySelectorAll('button[data-bg]').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.bg=b.dataset.bg;document.querySelectorAll('button[data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+</script>
+</body>
+</html>

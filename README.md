@@ -8,9 +8,11 @@
 |---|---|
 | `prototypes/fortune-card.html` | 모바일 카드 프로토타입 (three.js 3D 아이콘, 셰이더 그라데이션, 오행별 라인 장식) |
 | `assets/fortune-pop-v1/` | 오행 POP 키링 투명 PNG 5종, 동작 미리보기, 스프링 모션 코드, 프롬프트·매니페스트 |
+| `assets/fortune-bracelet-v1/` | 키링 5종을 참·비즈로 잘라 한 줄에 엮은 오행 팔찌 탐색안 (오행 전체 1종, 주·보조 두 오행 조합 20종, 파츠 PNG, 미리보기, 재생성 스크립트) |
 | `docs/fortune-pop-style-guide.md` | 에셋 제작 방식, 오행별 구성, 스타일·파일·모션 규칙과 재생성 절차 |
 | `docs/framing.md` | 프로젝트 프레이밍 (배경·목적·성공 기준·방향·제약) |
 | `docs/tasks.md` | 태스크 목록 |
+| `docs/element-rules.md` | 부족한 기운(주·보조 오행) 선택 규칙 |
 | `docs/appsintoss-research.md` | 앱인토스 출시 요건 조사 |
 | `docs/privacy-research.md` | 생년월일 개인정보 처리 조사 |
 
